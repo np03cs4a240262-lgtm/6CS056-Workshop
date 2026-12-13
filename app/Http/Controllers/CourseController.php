@@ -4,82 +4,87 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
     // Display all courses
     public function index()
     {
-        $courses = Course::all();
-
-        return view('courses.index', compact('courses'));
+        return view('course.list', [
+            'courses' => Course::all()
+        ]);
     }
 
-    // Show create form
+    // Display the create course form
     public function create()
     {
-        return view('courses.create');
+        return view('course.create');
     }
 
-    // Save new course
+    // Save a new course
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'description' => 'required',
-            'duration' => 'required',
-            'fee' => 'required|numeric',
-            'difficulty' => 'required',
-            'is_active' => 'required|boolean',
-        ]);
+        $validated = $request->validate($this->rules());
 
-        Course::create($request->all());
+        Course::create($validated);
 
-        return redirect('/courses')->with('success', 'Course added successfully!');
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course created successfully.');
     }
 
     // Display one course
-    public function show($id)
+    public function show(Course $course)
     {
-        $course = Course::findOrFail($id);
-
-        return view('courses.show', compact('course'));
-    }
-
-    // Show edit form
-    public function edit($id)
-    {
-        $course = Course::findOrFail($id);
-
-        return view('courses.edit', compact('course'));
-    }
-
-    // Update course
-    public function update(Request $request, $id)
-    {
-        $course = Course::findOrFail($id);
-
-        $request->validate([
-            'name' => 'required',
-            'description' => 'required',
-            'duration' => 'required',
-            'fee' => 'required|numeric',
-            'difficulty' => 'required',
-            'is_active' => 'required|boolean',
+        return view('course.detail', [
+            'course' => $course
         ]);
-
-        $course->update($request->all());
-
-        return redirect('/courses')->with('success', 'Course updated successfully!');
     }
 
-    // Delete course
-    public function destroy($id)
+    // Display the edit course form
+    public function edit(Course $course)
     {
-        $course = Course::findOrFail($id);
+        return view('course.edit', [
+            'course' => $course
+        ]);
+    }
 
+    // Update an existing course
+    public function update(Request $request, Course $course)
+    {
+        $validated = $request->validate($this->rules());
+
+        $course->update($validated);
+
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course updated successfully.');
+    }
+
+    // Delete a course
+    public function destroy(Course $course)
+    {
         $course->delete();
 
-        return redirect('/courses')->with('success', 'Course deleted successfully!');
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course deleted successfully.');
+    }
+
+    // Validation rules
+    private function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'duration' => ['required', 'string', 'max:255'],
+            'fee' => ['required', 'numeric', 'min:0'],
+            'difficulty' => [
+                'required',
+                Rule::in(['Easy', 'Medium', 'Hard'])
+            ],
+            'is_active' => ['required', 'boolean'],
+        ];
     }
 }
