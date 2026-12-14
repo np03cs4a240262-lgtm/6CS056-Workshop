@@ -1,75 +1,111 @@
-<x-layouts.app>
-    <div class="container mx-auto p-6">
+<x-layouts.app title="Courses">
 
-        <div class="flex justify-between items-center mb-6">
-            <h1 class="text-2xl font-bold">Courses List</h1>
+    <div class="max-w-6xl mx-auto px-4 py-8">
 
-            <a href="{{ route('courses.create') }}"
-               class="bg-blue-500 text-white px-4 py-2 rounded">
-                Add New Course
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">
+                    Courses
+                </h1>
+
+                <p class="text-gray-500 mt-1">
+                    Manage your courses here.
+                </p>
+            </div>
+
+            <a href="{{ url('/courses/create') }}"
+               class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+                + Add New Course
             </a>
+
         </div>
 
-        @if(session('success'))
-            <div class="bg-green-100 text-green-700 p-3 mb-4">
-                {{ session('success') }}
-            </div>
-        @endif
+        <div class="bg-white rounded-lg shadow overflow-x-auto">
 
-        <table class="w-full border-collapse border">
-            <thead>
-                <tr class="bg-gray-200">
-                    <th class="border p-2">ID</th>
-                    <th class="border p-2">Course Name</th>
-                    <th class="border p-2">Duration</th>
-                    <th class="border p-2">Fee</th>
-                    <th class="border p-2">Difficulty</th>
-                    <th class="border p-2">Status</th>
-                    <th class="border p-2">Actions</th>
-                </tr>
-            </thead>
+            <table class="w-full min-w-[800px] text-left">
 
-            <tbody>
-                @forelse($courses as $course)
+                <thead class="bg-gray-100 text-gray-700">
                     <tr>
-                        <td class="border p-2">{{ $course->id }}</td>
-                        <td class="border p-2">{{ $course->name }}</td>
-                        <td class="border p-2">{{ $course->duration }}</td>
-                        <td class="border p-2">{{ $course->fee }}</td>
-                        <td class="border p-2">{{ $course->difficulty }}</td>
-                        <td class="border p-2">
-                            {{ $course->is_active ? 'Active' : 'Inactive' }}
-                        </td>
-                        <td class="border p-2">
-                            <a href="{{ route('courses.show', $course) }}"
-                               class="text-blue-600">View</a>
-
-                            <a href="{{ route('courses.edit', $course) }}"
-                               class="text-green-600 ml-2">Edit</a>
-
-                            <form action="{{ route('courses.destroy', $course) }}"
-                                  method="POST"
-                                  class="inline">
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit"
-                                    onclick="return confirm('Delete this course?')"
-                                    class="text-red-600 ml-2">
-                                    Delete
-                                </button>
-                            </form>
-                        </td>
+                        <th class="p-4">ID</th>
+                        <th class="p-4">Course Name</th>
+                        <th class="p-4">Duration</th>
+                        <th class="p-4">Fee</th>
+                        <th class="p-4">Difficulty</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4">Actions</th>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="7" class="border p-4 text-center">
-                            No courses found.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+
+                <tbody>
+                    @forelse($courses as $course)
+                        <tr class="border-t hover:bg-gray-50">
+
+                            <td class="p-4">{{ $course->id }}</td>
+
+                            <td class="p-4 font-medium">
+                                {{ $course->name }}
+                            </td>
+
+                            <td class="p-4">{{ $course->duration }}</td>
+
+                            <td class="p-4">{{ $course->fee }}</td>
+
+                            <td class="p-4">{{ $course->difficulty }}</td>
+
+                            <td class="p-4">
+                                @if($course->is_active)
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                                        Active
+                                    </span>
+                                @else
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+                                        Inactive
+                                    </span>
+                                @endif
+                            </td>
+
+                            <td class="p-4 whitespace-nowrap">
+
+                                <a href="{{ url('/courses/' . $course->id) }}"
+                                   class="text-blue-600 hover:underline">
+                                    View
+                                </a>
+
+                                <a href="{{ url('/courses/' . $course->id . '/edit') }}"
+                                   class="text-green-600 hover:underline ml-2">
+                                    Edit
+                                </a>
+
+                                <form action="{{ url('/courses/' . $course->id) }}"
+                                      method="POST"
+                                      class="inline">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit"
+                                        onclick="return confirm('Delete this course?')"
+                                        class="text-red-600 hover:underline ml-2">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </td>
+                        </tr>
+
+                    @empty
+                        <tr>
+                            <td colspan="7" class="p-6 text-center text-gray-500">
+                                No courses found.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
+
 </x-layouts.app>

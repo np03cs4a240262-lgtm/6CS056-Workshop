@@ -1,58 +1,81 @@
-<x-layouts.app>
-    <div class="container mx-auto p-6">
+<x-layouts.app title="Course Details">
 
-        <h1 class="text-2xl font-bold mb-6">Course Details</h1>
+    <div class="max-w-3xl mx-auto px-4 py-8">
 
-        <div class="border rounded p-6">
+        <div class="bg-white rounded-xl shadow p-6 sm:p-8">
 
-            <p class="mb-3">
-                <strong>Course ID:</strong>
-                {{ $course->id }}
-            </p>
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">
+                Course Details
+            </h1>
 
-            <p class="mb-3">
-                <strong>Course Name:</strong>
-                {{ $course->name }}
-            </p>
+            <div class="space-y-4">
 
-            <p class="mb-3">
-                <strong>Description:</strong>
-                {{ $course->description ?? 'No description available' }}
-            </p>
+                <p class="text-gray-700">
+                    <strong class="text-gray-900">Course ID:</strong>
+                    {{ $course->id }}
+                </p>
 
-            <p class="mb-3">
-                <strong>Duration:</strong>
-                {{ $course->duration }}
-            </p>
+                <p class="text-gray-700">
+                    <strong class="text-gray-900">Course Name:</strong>
+                    {{ $course->name }}
+                </p>
 
-            <p class="mb-3">
-                <strong>Fee:</strong>
-                {{ $course->fee }}
-            </p>
+                <p class="text-gray-700">
+                    <strong class="text-gray-900">Description:</strong>
+                    {{ $course->description ?? 'No description available' }}
+                </p>
 
-            <p class="mb-3">
-                <strong>Difficulty:</strong>
-                {{ $course->difficulty }}
-            </p>
+                <p class="text-gray-700">
+                    <strong class="text-gray-900">Duration:</strong>
+                    {{ $course->duration }}
+                </p>
 
-            <p class="mb-3">
-                <strong>Status:</strong>
-                {{ $course->is_active ? 'Active' : 'Inactive' }}
-            </p>
+                <p class="text-gray-700">
+                    <strong class="text-gray-900">Fee:</strong>
+                    {{ $course->fee }}
+                </p>
 
-        </div>
+                <p class="text-gray-700">
+                    <strong class="text-gray-900">Difficulty:</strong>
+                    {{ $course->difficulty }}
+                </p>
 
-        <div class="mt-6">
-            <a href="{{ route('courses.edit', $course) }}"
-               class="bg-green-500 text-white px-4 py-2 rounded">
-                Edit Course
-            </a>
+                <p class="text-gray-700">
+                    <strong class="text-gray-900">Status:</strong>
 
-            <a href="{{ route('courses.index') }}"
-               class="bg-gray-500 text-white px-4 py-2 rounded ml-2">
-                Back to Courses
-            </a>
+                    @if($course->is_active)
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                            Active
+                        </span>
+                    @else
+                        <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+                            Inactive
+                        </span>
+                    @endif
+                </p>
+
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 mt-8">
+
+                <a
+                    href="{{ url('/courses/' . $course->id . '/edit') }}"
+                    class="bg-blue-600 text-white px-6 py-2 rounded-lg text-center hover:bg-blue-700"
+                >
+                    Edit Course
+                </a>
+
+                <a
+                    href="{{ url('/courses') }}"
+                    class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg text-center hover:bg-gray-300"
+                >
+                    Back to Courses
+                </a>
+
+            </div>
+
         </div>
 
     </div>
+
 </x-layouts.app>
